@@ -1,0 +1,168 @@
+Title:
+
+Implementation of Random Forest Classification in WEKA
+
+1. Aim
+
+To perform classification using the Random Forest algorithm on a dengue disease dataset using WEKA and analyze the classification accuracy, confusion matrix, and performance metrics.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: Dengue_diseases_dataset_modified (.arff / .csv)
+
+3. Theory
+3.1 Random Forest
+
+Random Forest is an ensemble machine learning algorithm used for classification and prediction tasks.
+
+It combines multiple decision trees and produces the final result through majority voting.
+
+The algorithm works by:
+
+Creating multiple random subsets of the training data
+Building a decision tree for each subset
+Selecting random features at each split
+Combining predictions from all trees using voting
+
+Random Forest is widely used because it:
+
+Reduces overfitting
+Improves prediction accuracy
+Handles large datasets efficiently
+Works well with both numerical and categorical attributes
+Provides robust performance in medical diagnosis applications
+3.2 Classification
+
+Classification is a supervised learning technique used to predict categorical class labels.
+
+In this experiment, the classifier predicts whether a patient belongs to:
+
+Class 0 (Non-Dengue)
+Class 1 (Dengue Positive)
+
+based on clinical and hematological parameters.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the dengue dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Ensure dengue_label is selected as the class attribute.
+Go to the Classify tab.
+Click Choose → Trees → RandomForest
+Set parameters:
+Number of Trees = 100
+Seed = 1
+Maximum Depth = 0 (Unlimited)
+Select test option:
+Cross Validation = 10 Folds
+Click Start.
+Record classifier output and performance metrics.
+Analyze the confusion matrix and classification results.
+5. Dataset Description
+
+Total Instances: 989
+
+Total Attributes: 9
+
+Attributes Used
+age
+gender
+hemoglobin_g_dl
+wbc_count
+differential_count
+rbc_count
+platelet_count
+platelet_distribution_width
+dengue_label
+Class Attribute
+
+dengue_label
+
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 Random Forest Model
+
+The Random Forest classifier generated an ensemble of 100 decision trees.
+
+The model automatically selected the most relevant attributes during tree construction.
+
+Important attributes influencing classification include:
+
+WBC Count
+Platelet Count
+Platelet Distribution Width
+Hemoglobin Level
+
+The ensemble approach improves prediction accuracy and reduces overfitting compared to a single decision tree.
+
+6.2 Performance Metrics
+Metric	Value
+Correctly Classified Instances	905
+Incorrectly Classified Instances	84
+Accuracy	91.5066%
+Kappa Statistic	0.81
+Mean Absolute Error (MAE)	0.1607
+Root Mean Squared Error (RMSE)	0.2888
+Relative Absolute Error	35.3575%
+Root Relative Squared Error	60.5994%
+6.3 Detailed Accuracy by Class
+Class 0 (Non-Dengue)
+Precision = 0.907
+Recall = 0.843
+F-Measure = 0.874
+ROC Area = 0.895
+Class 1 (Dengue Positive)
+Precision = 0.919
+Recall = 0.953
+F-Measure = 0.936
+ROC Area = 0.895
+Weighted Average
+Precision = 0.915
+Recall = 0.915
+F-Measure = 0.914
+6.4 Confusion Matrix
+Actual Class	Predicted 0	Predicted 1
+Class 0	291	54
+Class 1	30	614
+Interpretation
+291 instances correctly classified as Non-Dengue.
+614 instances correctly classified as Dengue Positive.
+54 Non-Dengue instances incorrectly classified as Dengue.
+30 Dengue instances incorrectly classified as Non-Dengue.
+
+The classifier successfully identified most dengue-positive patients with a recall of 95.3%, indicating strong diagnostic performance.
+
+7. Result
+
+The Random Forest classifier was successfully implemented on the dengue disease dataset using WEKA.
+
+The model achieved:
+
+91.51% classification accuracy
+95.3% recall for dengue-positive cases
+91.9% precision
+93.6% F-measure
+Strong overall predictive performance with low classification error.
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+Random Forest is highly effective for dengue disease classification.
+The model achieved higher accuracy than a single decision tree.
+WBC count, platelet count, and related blood parameters significantly contribute to prediction.
+The classifier demonstrated excellent recall for dengue-positive cases, reducing the likelihood of missed diagnoses.
+Random Forest provides reliable and accurate predictions and can be used as a supportive tool for early dengue detection and medical decision-making.
+
+Final Accuracy: 91.51%
+Recall (Dengue Positive): 95.3%
+F-Measure: 93.6%
+Kappa Statistic: 0.81

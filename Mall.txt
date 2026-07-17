@@ -1,0 +1,174 @@
+Title:
+Implementation of K-Means Clustering on Mall Customer Dataset using WEKA
+1. Aim
+
+To perform K-Means Clustering on the Mall Customer Dataset using WEKA and analyze the different customer segments based on their purchasing behavior.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: Mall_Customers.csv (.csv / .arff)
+
+3. Theory
+3.1 K-Means Clustering
+
+K-Means is an unsupervised machine learning algorithm used to group similar data points into clusters.
+
+Unlike classification algorithms, K-Means does not require class labels. It partitions the dataset into K clusters, where each data point belongs to the cluster with the nearest centroid.
+
+The algorithm works by:
+
+Selecting the number of clusters (K).
+Initializing K centroids randomly.
+Assigning each data point to its nearest centroid.
+Recalculating the centroid of each cluster.
+Repeating the assignment and update steps until the centroids no longer change significantly.
+
+K-Means is widely used because it:
+
+Is simple and computationally efficient.
+Works well with large datasets.
+Identifies hidden patterns in data.
+Helps in customer segmentation and market analysis.
+Supports business decision-making and targeted marketing.
+3.2 Clustering
+
+Clustering is an unsupervised learning technique that groups similar objects together based on their characteristics.
+
+In this experiment, customers are grouped according to attributes such as:
+
+Age
+Annual Income
+Spending Score
+
+The objective is to identify customer segments with similar purchasing behavior.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the Mall Customer Dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Remove CustomerID (optional, as it does not contribute to clustering).
+Convert Gender to a nominal attribute if required (WEKA supports nominal attributes).
+Go to the Cluster tab.
+Click Choose → SimpleKMeans.
+Set the parameters:
+Number of Clusters (K) = 5
+Distance Function = Euclidean Distance
+Seed = 10 (default or desired value)
+Click Start.
+Record the cluster assignments and cluster statistics.
+Analyze the customer segments.
+5. Dataset Description
+
+Dataset Name: Mall Customer Dataset
+
+Total Instances: 200
+
+Total Attributes: 5
+
+Attributes Used
+CustomerID
+Gender
+Age
+Annual Income (k$)
+Spending Score (1–100)
+Attributes Used for Clustering
+Gender
+Age
+Annual Income (k$)
+Spending Score (1–100)
+
+(CustomerID is generally removed because it is only an identifier.)
+
+Algorithm
+
+Simple K-Means
+
+Number of Clusters
+
+K = 5
+
+6. Output Analysis
+6.1 K-Means Clustering Model
+
+The K-Means algorithm divided the mall customers into five distinct clusters based on similarities in their demographic and spending characteristics.
+
+The algorithm calculated the centroid of each cluster and assigned customers to the nearest centroid using Euclidean distance.
+
+The resulting clusters represent different customer purchasing behaviors and income levels.
+
+6.2 Cluster Analysis
+Cluster 1 – High Income, High Spending
+Customers have high annual income.
+High spending score.
+Premium customers.
+Most valuable customer segment.
+Cluster 2 – High Income, Low Spending
+High annual income.
+Low spending score.
+Wealthy but conservative shoppers.
+Can be targeted with promotional offers.
+Cluster 3 – Low Income, High Spending
+Lower annual income.
+High spending score.
+Impulsive or frequent shoppers.
+Good target for loyalty programs.
+Cluster 4 – Low Income, Low Spending
+Low annual income.
+Low spending score.
+Budget-conscious customers.
+Lowest purchasing activity.
+Cluster 5 – Average Income, Average Spending
+Moderate income.
+Moderate spending habits.
+Represents the majority of regular customers.
+6.3 Cluster Statistics
+
+Replace the values below with the exact output from WEKA.
+
+Cluster	Number of Customers	Description
+Cluster 0	XX	High Income – High Spending
+Cluster 1	XX	High Income – Low Spending
+Cluster 2	XX	Low Income – High Spending
+Cluster 3	XX	Low Income – Low Spending
+Cluster 4	XX	Average Income – Average Spending
+6.4 Interpretation
+
+The clustering process successfully grouped customers according to their spending behavior and annual income.
+
+These customer segments can help businesses:
+
+Design targeted marketing campaigns.
+Improve customer retention.
+Identify premium customers.
+Offer personalized promotions.
+Optimize business strategies.
+7. Result
+
+The K-Means Clustering algorithm was successfully implemented on the Mall Customer Dataset using WEKA.
+
+The algorithm divided the customers into five meaningful clusters, allowing businesses to identify different customer segments based on income and spending patterns.
+
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+K-Means is an effective clustering algorithm for customer segmentation.
+The algorithm grouped customers with similar purchasing behavior into distinct clusters.
+Annual Income and Spending Score are the most influential attributes for customer segmentation.
+Businesses can use these clusters for personalized marketing, customer relationship management, and strategic decision-making.
+K-Means provides a simple, efficient, and scalable solution for market segmentation and customer behavior analysis.
+Final Summary
+Algorithm: K-Means Clustering
+Dataset: Mall Customer Dataset
+Total Instances: 200
+Total Attributes: 5
+Number of Clusters (K): 5
+Validation: Unsupervised Learning (No Class Label)
+Main Segmentation Features: Annual Income and Spending Score
+Application: Customer Segmentation and Marketing Analysis

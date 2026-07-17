@@ -1,0 +1,213 @@
+Title:
+Implementation of Linear Regression on KC House Data Dataset using WEKA
+1. Aim
+
+To apply the Linear Regression algorithm on the KC House Data dataset using WEKA and evaluate the regression model using 10-fold cross-validation.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: KC House Data Dataset (.arff / .csv)
+
+3. Theory
+3.1 Linear Regression
+
+Linear Regression is a supervised machine learning algorithm used for predicting continuous numerical values.
+
+It establishes a linear relationship between the dependent variable and one or more independent variables.
+
+The general equation is:
+
+Y=b
+0
+	​
+
++b
+1
+	​
+
+X
+1
+	​
+
++b
+2
+	​
+
+X
+2
+	​
+
++...+b
+n
+	​
+
+X
+n
+	​
+
+
+where,
+
+Y = Predicted value (House Price)
+X = Input features
+b₀ = Intercept
+b₁...bₙ = Regression coefficients
+
+Linear Regression estimates these coefficients by minimizing the prediction error using the Least Squares Method.
+
+Advantages
+Simple and easy to understand
+Fast training and prediction
+Suitable for continuous value prediction
+Works well when relationships are approximately linear
+Widely used in real estate price prediction
+3.2 Regression
+
+Regression is a supervised learning technique used to predict continuous numerical values instead of categorical classes.
+
+In this experiment, the model predicts the house price based on several property-related features such as:
+
+Number of bedrooms
+Bathrooms
+Living area
+Lot area
+Floors
+Grade
+Condition
+Year built
+Location
+Other housing characteristics
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the KC House Data dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Ensure price is selected as the target (class) attribute.
+Go to the Classify tab.
+Click Choose → Functions → LinearRegression.
+Keep the default parameters (or use Attribute Selection Method = M5 and Eliminate Collinear Attributes = True).
+Select the test option:
+10-Fold Cross Validation
+Click Start.
+Record the regression output and evaluation metrics.
+Analyze the prediction performance.
+5. Dataset Description
+
+Dataset Name: KC House Data
+
+Total Instances: 21,613
+
+Total Attributes: 21
+
+Attributes Used
+id
+bedrooms
+bathrooms
+sqft_living
+sqft_lot
+floors
+waterfront
+view
+condition
+grade
+sqft_above
+sqft_basement
+yr_built
+yr_renovated
+zipcode
+latitude (lat)
+longitude (long)
+sqft_living15
+sqft_lot15
+date
+price (Target Variable)
+Target Attribute
+
+price
+
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 Linear Regression Model
+
+The Linear Regression algorithm generated a mathematical model that predicts house prices using multiple housing attributes.
+
+The model assigns coefficients to each feature according to its contribution toward predicting the house price.
+
+Important attributes influencing prediction include:
+
+Living Area (sqft_living)
+Grade
+Bathrooms
+Location (Latitude & Longitude)
+Waterfront
+View
+Condition
+
+The model estimates the house price by combining the weighted contribution of all selected attributes.
+
+6.2 Performance Metrics
+Metric	Value
+Correlation Coefficient	0.8343
+Mean Absolute Error (MAE)	126,762.65
+Root Mean Squared Error (RMSE)	202,397.74
+R² Score (Coefficient of Determination)	0.6961
+6.3 Interpretation of Metrics
+Correlation Coefficient = 0.8343
+Indicates a strong positive relationship between the predicted and actual house prices.
+Mean Absolute Error (MAE) = 126,762.65
+On average, the predicted house price differs from the actual price by approximately $126,763.
+Root Mean Squared Error (RMSE) = 202,397.74
+Larger prediction errors receive greater penalty, indicating the model's average prediction deviation.
+R² Score = 0.6961
+Approximately 69.61% of the variation in house prices is explained by the Linear Regression model.
+6.4 Model Analysis
+
+The regression model demonstrates a good predictive relationship between housing features and house prices.
+
+Features such as:
+
+Living area
+Grade
+Location
+Bathrooms
+Waterfront
+
+have significant influence on the predicted price.
+
+Although Linear Regression performs well, some prediction error remains because house prices are influenced by many nonlinear factors that cannot be completely captured by a simple linear model.
+
+7. Result
+
+The Linear Regression algorithm was successfully implemented on the KC House Data dataset using WEKA.
+
+The model achieved:
+
+Correlation Coefficient: 0.8343
+R² Score: 69.61%
+Mean Absolute Error: 126,762.65
+Root Mean Squared Error: 202,397.74
+
+The model provides reasonably accurate house price predictions using 10-fold cross-validation.
+
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+Linear Regression can effectively predict house prices using multiple housing attributes.
+The model achieved a strong correlation coefficient of 0.8343, indicating good predictive capability.
+Approximately 69.61% of the variation in house prices is explained by the regression model.
+Features such as living area, grade, location, and bathrooms play a major role in determining house prices.
+Although Linear Regression performs well, more advanced regression algorithms may further improve prediction accuracy for complex real-world housing data.
+Final Performance
+Correlation Coefficient: 0.8343
+R² Score: 69.61%
+Mean Absolute Error: 126,762.65
+Root Mean Squared Error: 202,397.74

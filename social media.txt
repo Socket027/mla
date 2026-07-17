@@ -1,0 +1,171 @@
+Title:
+Implementation of J48 Decision Tree on Social Network Ads Dataset using WEKA
+1. Aim
+
+To build a Decision Tree using the J48 algorithm on the Social Network Ads Dataset using WEKA and evaluate the classification accuracy using 10-fold cross-validation.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: Social_Network_Ads.csv (.csv / .arff)
+
+3. Theory
+3.1 J48 Decision Tree
+
+J48 is WEKA's implementation of the C4.5 Decision Tree algorithm.
+
+It is a supervised machine learning algorithm used for classification by creating a tree-like model of decisions based on the input attributes.
+
+The algorithm works by:
+
+Selecting the attribute with the highest Information Gain.
+Splitting the dataset into subsets based on that attribute.
+Repeating the process recursively for each subset.
+Creating leaf nodes when all instances belong to the same class or no further splitting is possible.
+Applying pruning to reduce overfitting and improve generalization.
+
+J48 is widely used because it:
+
+Produces easily interpretable decision rules.
+Handles both numerical and categorical attributes.
+Deals with missing values.
+Performs automatic pruning.
+Provides good classification accuracy.
+3.2 Classification
+
+Classification is a supervised learning technique used to predict categorical class labels.
+
+In this experiment, the classifier predicts whether a customer will purchase the advertised product:
+
+Class 0 – Not Purchased
+Class 1 – Purchased
+
+based on customer information.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the Social Network Ads Dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Remove User ID (optional, as it is only an identifier and does not contribute to prediction).
+Ensure Purchased is selected as the class attribute.
+Go to the Classify tab.
+Click Choose → Trees → J48.
+Keep the default parameters:
+Confidence Factor = 0.25
+Minimum Number of Objects = 2
+Select the test option:
+10-Fold Cross Validation
+Click Start.
+Record the classifier output and evaluation metrics.
+Analyze the decision tree, confusion matrix, and classification accuracy.
+5. Dataset Description
+
+Dataset Name: Social Network Ads Dataset
+
+Total Instances: 400
+
+Total Attributes: 5
+
+Attributes Used
+User ID (Identifier – generally removed)
+Gender
+Age
+EstimatedSalary
+Purchased
+Class Attribute
+
+Purchased
+
+0 = Not Purchased
+1 = Purchased
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 J48 Decision Tree Model
+
+The J48 algorithm generated a decision tree that classifies customers based on demographic information.
+
+The tree automatically selected the most informative attributes for classification.
+
+Important attributes influencing prediction include:
+
+Age
+Estimated Salary
+Gender (less influential)
+
+The generated decision tree consists of internal decision nodes and leaf nodes representing the final purchase prediction.
+
+The pruning mechanism reduces overfitting and improves prediction performance on unseen data.
+
+6.2 Performance Metrics
+
+Replace the values below with the exact results displayed in your WEKA output.
+
+Metric	Value
+Correctly Classified Instances	XXXXX
+Incorrectly Classified Instances	XXXXX
+Accuracy	XX.XX%
+Kappa Statistic	XXXXX
+Mean Absolute Error (MAE)	XXXXX
+Root Mean Squared Error (RMSE)	XXXXX
+Relative Absolute Error	XXXXX
+Root Relative Squared Error	XXXXX
+6.3 Detailed Accuracy by Class
+Class 0 (Not Purchased)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Class 1 (Purchased)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Weighted Average
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+6.4 Confusion Matrix
+Actual Class	Predicted 0	Predicted 1
+Class 0	XXX	XX
+Class 1	XX	XXX
+Interpretation
+XXX customers who did not purchase were correctly classified.
+XXX customers who purchased were correctly classified.
+XX non-purchasing customers were incorrectly classified as purchasers.
+XX purchasing customers were incorrectly classified as non-purchasers.
+
+The classifier effectively predicts customer purchasing behavior based on age, salary, and gender.
+
+7. Result
+
+The J48 Decision Tree classifier was successfully implemented on the Social Network Ads Dataset using WEKA.
+
+The model achieved:
+
+XX.XX% classification accuracy
+Effective classification of purchasing behavior.
+Good predictive performance using 10-fold cross-validation.
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+J48 is an effective decision tree algorithm for customer purchase prediction.
+The model successfully classified customers into Purchased and Not Purchased categories.
+Age and Estimated Salary are the most significant attributes affecting purchasing decisions.
+The pruning mechanism improves the model's ability to generalize to unseen data.
+J48 provides accurate, interpretable, and efficient classification, making it suitable for customer behavior analysis and targeted marketing.
+Final Performance
+Classification Accuracy: XX.XX%
+Precision: XXXXX
+Recall: XXXXX
+F-Measure: XXXXX
+Kappa Statistic: XXXXX

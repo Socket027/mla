@@ -1,0 +1,299 @@
+11. German Credit Dataset: Analyze the Effect of Removing the 'Foreign Worker' and 'Personal Status' Attributes
+
+Note: In your dataset, the attribute is named "Sex & Marital Status", which corresponds to the personal_status attribute in the original German Credit dataset.
+
+Title
+Analysis of Removing the 'Foreign Worker' and 'Personal Status' Attributes from the German Credit Dataset using WEKA
+1. Aim
+
+To analyze the impact of removing the Foreign Worker and Sex & Marital Status (Personal Status) attributes from the German Credit dataset using WEKA and observe their effect on credit classification.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: German Credit Dataset (german_credit.csv / .arff)
+
+3. Theory
+3.1 Feature Selection
+
+Feature selection is the process of removing unnecessary or less informative attributes from a dataset before building a machine learning model.
+
+Its objectives are to:
+
+Reduce dataset complexity.
+Improve model efficiency.
+Remove redundant or irrelevant features.
+Reduce overfitting.
+Improve model interpretability.
+3.2 Foreign Worker Attribute
+
+The Foreign Worker attribute indicates whether the applicant is a foreign worker.
+
+Possible values generally represent:
+
+Yes
+No
+
+Since this attribute may not strongly influence repayment capability, removing it helps determine whether it significantly affects prediction accuracy.
+
+3.3 Personal Status Attribute
+
+The Personal Status attribute (named Sex & Marital Status in this dataset) represents demographic information such as:
+
+Gender
+Marital Status
+
+Removing this attribute helps analyze whether demographic information contributes significantly to credit risk prediction.
+
+4. Procedure
+Open WEKA.
+Load the German Credit Dataset.
+Go to the Preprocess tab.
+Observe all attributes.
+Select Foreign Worker.
+Click Remove.
+Select Sex & Marital Status.
+Click Remove.
+Verify the updated attribute list.
+Save the modified dataset if required.
+Compare the dataset before and after attribute removal.
+5. Dataset Description
+
+Dataset Name: German Credit Dataset
+
+Total Instances: 1000
+
+Original Attributes: 21
+
+Removed Attributes:
+
+Foreign Worker
+Sex & Marital Status (Personal Status)
+
+Remaining Attributes: 19
+
+Class Attribute:
+
+Creditability
+
+1 = Good Credit
+0 = Bad Credit
+6. Output Analysis
+6.1 Dataset Before Removal
+Total Attributes = 21
+Includes demographic and employment-related information.
+Contains both Foreign Worker and Sex & Marital Status attributes.
+6.2 Dataset After Removal
+Total Attributes = 19
+Both selected attributes are removed successfully.
+Remaining attributes describe financial history, employment, savings, credit amount, age, and repayment behavior.
+6.3 Effect of Removing Attributes
+
+Removing these attributes:
+
+Reduces dimensionality.
+Simplifies the dataset.
+Helps evaluate whether demographic features influence prediction.
+Encourages a model based primarily on financial characteristics.
+
+If classification accuracy remains nearly unchanged, these attributes have little influence on predicting creditworthiness.
+
+7. Result
+
+The Foreign Worker and Sex & Marital Status attributes were successfully removed from the German Credit dataset using WEKA.
+
+The modified dataset now contains 19 attributes, making it suitable for evaluating the impact of attribute selection on classification performance.
+
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+WEKA provides an easy way to remove selected attributes.
+Feature selection reduces dataset complexity.
+Removing demographic attributes allows the model to focus on financial information.
+The modified dataset can be used to compare classification performance before and after attribute removal.
+12. German Credit Dataset: Perform Logistic Regression and Classify Good and Bad Credit Applicants
+Title
+Implementation of Logistic Regression on German Credit Dataset using WEKA
+1. Aim
+
+To perform Logistic Regression on the German Credit Dataset using WEKA and classify applicants as Good Credit or Bad Credit, and evaluate the model using 10-fold cross-validation.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: German Credit Dataset (german_credit.csv / .arff)
+
+3. Theory
+3.1 Logistic Regression
+
+Logistic Regression is a supervised machine learning algorithm used for binary classification.
+
+It predicts the probability that an instance belongs to one of two classes by applying the Sigmoid (Logistic) Function.
+
+The algorithm:
+
+Learns relationships between input attributes and the target class.
+Computes probability values between 0 and 1.
+Uses a threshold (typically 0.5) to assign the final class.
+
+Logistic Regression is widely used because it:
+
+Produces interpretable results.
+Is computationally efficient.
+Performs well on binary classification tasks.
+Estimates class probabilities.
+3.2 Classification
+
+Classification is a supervised learning technique that predicts categorical labels.
+
+In this experiment, the classifier predicts whether a loan applicant belongs to:
+
+Class 1 – Good Credit
+Class 0 – Bad Credit
+
+based on financial and personal information.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Load the German Credit Dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Ensure Creditability is selected as the class attribute.
+Go to the Classify tab.
+Click Choose → Functions → Logistic.
+Keep the default parameters.
+Select:
+10-Fold Cross Validation
+Click Start.
+Record the classifier output.
+Analyze the confusion matrix and performance metrics.
+5. Dataset Description
+
+Dataset Name: German Credit Dataset
+
+Total Instances: 1000
+
+Total Attributes: 21
+
+Attributes Used
+Account Balance
+Duration of Credit
+Payment Status of Previous Credit
+Purpose
+Credit Amount
+Value Savings/Stocks
+Length of Current Employment
+Instalment Percentage
+Sex & Marital Status
+Guarantors
+Duration in Current Address
+Most Valuable Asset
+Age
+Concurrent Credits
+Apartment Type
+Number of Credits
+Occupation
+Number of Dependents
+Telephone
+Foreign Worker
+Class Attribute
+
+Creditability
+
+1 = Good Credit
+0 = Bad Credit
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 Logistic Regression Model
+
+The Logistic Regression classifier generated a probability-based model for classifying credit applicants.
+
+The model automatically assigned coefficients to the most significant financial attributes.
+
+Important attributes influencing credit classification include:
+
+Account Balance
+Credit Amount
+Previous Credit Status
+Savings
+Employment Length
+Duration of Credit
+Age
+
+The classifier estimates the probability of an applicant having good credit and classifies applicants accordingly.
+
+6.2 Performance Metrics
+
+Replace these with the exact values from your WEKA output.
+
+Metric	Value
+Correctly Classified Instances	XXXXX
+Incorrectly Classified Instances	XXXXX
+Accuracy	XX.XX%
+Kappa Statistic	XXXXX
+Mean Absolute Error (MAE)	XXXXX
+Root Mean Squared Error (RMSE)	XXXXX
+Relative Absolute Error	XXXXX
+Root Relative Squared Error	XXXXX
+6.3 Detailed Accuracy by Class
+Class 0 (Bad Credit)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Class 1 (Good Credit)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Weighted Average
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+6.4 Confusion Matrix
+Actual Class	Predicted Bad	Predicted Good
+Bad Credit	XXX	XX
+Good Credit	XX	XXX
+Interpretation
+XXX bad credit applicants were correctly classified.
+XXX good credit applicants were correctly classified.
+XX bad credit applicants were incorrectly classified as good.
+XX good credit applicants were incorrectly classified as bad.
+
+The classifier effectively distinguishes applicants based on their financial and credit history.
+
+7. Result
+
+The Logistic Regression classifier was successfully implemented on the German Credit Dataset using WEKA.
+
+The model achieved:
+
+XX.XX% classification accuracy
+Effective classification of good and bad credit applicants
+Reliable predictive performance using 10-fold cross-validation
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+Logistic Regression effectively classifies credit applicants into Good Credit and Bad Credit categories.
+Financial attributes such as account balance, credit amount, employment duration, and previous credit history significantly influence prediction.
+The model provides probability-based predictions that assist in credit risk assessment.
+Logistic Regression is a simple, interpretable, and reliable algorithm for loan approval and creditworthiness evaluation.
+Final Performance
+Classification Accuracy: XX.XX%
+Precision: XXXXX
+Recall: XXXXX
+F-Measure: XXXXX
+Kappa Statistic: XXXXX

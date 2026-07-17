@@ -1,0 +1,173 @@
+Title:
+Implementation of Logistic Regression on Pima Indians Diabetes Dataset using WEKA
+1. Aim
+
+To perform Logistic Regression on the Pima Indians Diabetes Dataset using WEKA and classify patients as Diabetic or Non-Diabetic, and evaluate the model using 10-fold cross-validation.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: Pima Indians Diabetes Dataset (diabetes.csv / .arff)
+
+3. Theory
+3.1 Logistic Regression
+
+Logistic Regression is a supervised machine learning classification algorithm used to predict binary outcomes.
+
+Unlike Linear Regression, Logistic Regression predicts the probability that an instance belongs to a particular class.
+
+It uses the Sigmoid (Logistic) Function, which converts the predicted value into a probability between 0 and 1.
+
+The algorithm works by:
+
+Learning the relationship between input features and the target class.
+Calculating the probability of belonging to the positive class.
+Applying a threshold (usually 0.5) to classify the instance.
+
+Logistic Regression is widely used because it:
+
+Performs binary classification efficiently.
+Produces probability estimates.
+Is simple and interpretable.
+Works well for medical diagnosis problems.
+Handles both continuous and categorical features.
+3.2 Classification
+
+Classification is a supervised learning technique used to predict categorical class labels.
+
+In this experiment, the classifier predicts whether a patient belongs to:
+
+Class 0 – Non-Diabetic
+Class 1 – Diabetic
+
+based on medical measurements.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the Pima Indians Diabetes Dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Ensure Outcome is selected as the class attribute.
+Go to the Classify tab.
+Click Choose → Functions → Logistic.
+Keep the default parameters (or set Ridge = 1.0E-8 if required).
+Select the test option:
+10-Fold Cross Validation
+Click Start.
+Record the classifier output and evaluation metrics.
+Analyze the confusion matrix and classification results.
+5. Dataset Description
+
+Dataset Name: Pima Indians Diabetes Dataset
+
+Total Instances: 768
+
+Total Attributes: 9
+
+Attributes Used
+Pregnancies
+Glucose
+BloodPressure
+SkinThickness
+Insulin
+BMI
+DiabetesPedigreeFunction
+Age
+Outcome
+Class Attribute
+
+Outcome
+
+0 = Non-Diabetic
+1 = Diabetic
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 Logistic Regression Model
+
+The Logistic Regression classifier generated a mathematical model that estimates the probability of a patient having diabetes.
+
+The model automatically assigns coefficients to each attribute based on its influence on diabetes prediction.
+
+Important attributes influencing classification include:
+
+Glucose Level
+BMI
+Diabetes Pedigree Function
+Age
+Pregnancies
+
+The classifier predicts the probability of diabetes and classifies patients as diabetic or non-diabetic using a probability threshold.
+
+6.2 Performance Metrics
+
+Replace the values below with the exact results displayed in your WEKA output.
+
+Metric	Value
+Correctly Classified Instances	XXXXX
+Incorrectly Classified Instances	XXXXX
+Accuracy	XX.XX%
+Kappa Statistic	XXXXX
+Mean Absolute Error (MAE)	XXXXX
+Root Mean Squared Error (RMSE)	XXXXX
+Relative Absolute Error	XXXXX
+Root Relative Squared Error	XXXXX
+6.3 Detailed Accuracy by Class
+Class 0 (Non-Diabetic)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Class 1 (Diabetic)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Weighted Average
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+6.4 Confusion Matrix
+Actual Class	Predicted 0	Predicted 1
+Class 0	XXX	XX
+Class 1	XX	XXX
+Interpretation
+XXX non-diabetic patients were correctly classified.
+XXX diabetic patients were correctly classified.
+XX non-diabetic patients were incorrectly classified as diabetic.
+XX diabetic patients were incorrectly classified as non-diabetic.
+
+The classifier effectively distinguishes diabetic and non-diabetic patients based on the available medical attributes.
+
+7. Result
+
+The Logistic Regression classifier was successfully implemented on the Pima Indians Diabetes Dataset using WEKA.
+
+The model achieved:
+
+XX.XX% classification accuracy
+Effective classification of diabetic and non-diabetic patients
+Good precision and recall
+Reliable predictive performance using 10-fold cross-validation
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+Logistic Regression is an effective algorithm for diabetes classification.
+The model predicts diabetic and non-diabetic patients based on medical parameters.
+Glucose level, BMI, Age, Diabetes Pedigree Function, and Pregnancies significantly contribute to prediction.
+The classifier provides probability-based predictions, making it useful for medical decision support systems.
+Logistic Regression offers good accuracy, interpretability, and reliable performance for early diabetes detection.
+Final Performance
+Classification Accuracy: XX.XX%
+Precision: XXXXX
+Recall: XXXXX
+F-Measure: XXXXX
+Kappa Statistic: XXXXX

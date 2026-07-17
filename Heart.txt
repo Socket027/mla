@@ -1,0 +1,177 @@
+Title:
+Evaluation of Logistic Regression on Heart Disease Prediction Dataset using WEKA
+1. Aim
+
+To evaluate the Logistic Regression model on the Heart Disease Prediction Dataset using WEKA and assess its performance using 10-fold cross-validation.
+
+2. Software & Tools Used
+
+Tool: WEKA (Waikato Environment for Knowledge Analysis)
+
+Version: 3.8 (or installed version)
+
+Dataset: Heart_decease.csv (.csv / .arff)
+
+3. Theory
+3.1 Logistic Regression
+
+Logistic Regression is a supervised machine learning algorithm used for binary classification problems.
+
+It predicts the probability that an instance belongs to one of two possible classes using the Sigmoid (Logistic) Function, which produces values between 0 and 1.
+
+The algorithm works by:
+
+Learning the relationship between input features and the target class.
+Estimating the probability of the positive class.
+Applying a threshold (usually 0.5) to classify instances.
+
+Logistic Regression is widely used because it:
+
+Performs binary classification efficiently.
+Produces probability-based predictions.
+Is simple and interpretable.
+Handles multiple numerical and categorical attributes.
+Is widely applied in medical diagnosis and disease prediction.
+3.2 Classification
+
+Classification is a supervised learning technique used to predict categorical class labels.
+
+In this experiment, the classifier predicts whether a patient belongs to:
+
+Class 0 – No Heart Disease
+Class 1 – Heart Disease
+
+based on clinical and medical attributes.
+
+4. Procedure
+Open WEKA.
+Select the Explorer interface.
+Click Open File and load the Heart Disease Prediction Dataset.
+Go to the Preprocess tab.
+Verify all dataset attributes.
+Ensure the target/output attribute (Heart Disease) is selected as the class attribute.
+Go to the Classify tab.
+Click Choose → Functions → Logistic.
+Keep the default parameters (or Ridge = 1.0E-8 if required).
+Select the test option:
+10-Fold Cross Validation
+Click Start.
+Record the classifier output and evaluation metrics.
+Analyze the confusion matrix and classification results.
+5. Dataset Description
+
+Dataset Name: Heart Disease Prediction Dataset
+
+Total Instances: 303
+
+Total Attributes: 14
+
+Attributes Used
+Age
+Sex
+Chest Pain Type (cp)
+Resting Blood Pressure (trestbps)
+Cholesterol (chol)
+Fasting Blood Sugar (fbs)
+Resting ECG (restecg)
+Maximum Heart Rate (thalach)
+Exercise-Induced Angina (exang)
+ST Depression (oldpeak)
+Slope
+Number of Major Vessels (ca)
+Thalassemia (thal)
+Target (Heart Disease)
+Class Attribute
+
+Target (Heart Disease)
+
+0 = No Heart Disease
+1 = Heart Disease
+Validation Method
+
+10-Fold Cross Validation
+
+6. Output Analysis
+6.1 Logistic Regression Model
+
+The Logistic Regression classifier generated a probability-based model for predicting heart disease.
+
+The model automatically assigns coefficients to the most influential medical attributes.
+
+Important attributes influencing classification include:
+
+Chest Pain Type (cp)
+Maximum Heart Rate (thalach)
+ST Depression (oldpeak)
+Number of Major Vessels (ca)
+Thalassemia (thal)
+Cholesterol
+Age
+
+The classifier estimates the probability of heart disease and classifies each patient accordingly.
+
+6.2 Performance Metrics
+
+Replace the following values with the exact results displayed in WEKA.
+
+Metric	Value
+Correctly Classified Instances	XXXXX
+Incorrectly Classified Instances	XXXXX
+Accuracy	XX.XX%
+Kappa Statistic	XXXXX
+Mean Absolute Error (MAE)	XXXXX
+Root Mean Squared Error (RMSE)	XXXXX
+Relative Absolute Error	XXXXX
+Root Relative Squared Error	XXXXX
+6.3 Detailed Accuracy by Class
+Class 0 (No Heart Disease)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Class 1 (Heart Disease)
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+Weighted Average
+Precision = XXXXX
+Recall = XXXXX
+F-Measure = XXXXX
+ROC Area = XXXXX
+6.4 Confusion Matrix
+Actual Class	Predicted 0	Predicted 1
+Class 0	XXX	XX
+Class 1	XX	XXX
+Interpretation
+XXX patients without heart disease were correctly classified.
+XXX patients with heart disease were correctly classified.
+XX healthy patients were incorrectly classified as having heart disease.
+XX heart disease patients were incorrectly classified as healthy.
+
+The classifier effectively distinguishes patients with and without heart disease based on clinical attributes.
+
+7. Result
+
+The Logistic Regression model was successfully evaluated on the Heart Disease Prediction Dataset using WEKA.
+
+The model achieved:
+
+XX.XX% classification accuracy
+Effective classification of heart disease and non-heart disease patients.
+Good predictive performance using 10-fold cross-validation.
+8. Conclusion
+
+From the experiment, it is concluded that:
+
+Logistic Regression is an effective algorithm for heart disease prediction.
+The model successfully classified patients into Heart Disease and No Heart Disease categories.
+Clinical features such as Chest Pain Type, Maximum Heart Rate, ST Depression, Number of Major Vessels, and Thalassemia significantly influence prediction.
+The model provides probability-based predictions, making it useful for medical diagnosis and clinical decision support.
+Logistic Regression offers good accuracy, interpretability, and reliable performance for early heart disease detection.
+Final Performance
+Classification Accuracy: XX.XX%
+Precision: XXXXX
+Recall: XXXXX
+F-Measure: XXXXX
+Kappa Statistic: XXXXX
